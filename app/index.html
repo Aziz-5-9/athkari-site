@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/athkari-site/app/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="أذكاري – أذكار الصباح والمساء والنوم والاستيقاظ، وأذكار الحياة والمناسبات وجوامع الدعاء، ومواقيت الصلاة والقبلة والمسبحة. بلا إعلانات ولا تسجيل ولا تتبّع.">
+  <meta name="theme-color" content="#0E0D0B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="أذكاري">
+  <meta property="og:title" content="أذكاري – الصباح والمساء">
+  <meta property="og:description" content="أذكار من القرآن والسنة بمصادرها، مع مواقيت الصلاة والقبلة والمسبحة. يعمل من المتصفح ودون إنترنت.">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>أذكاري – الصباح والمساء</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0E0D0B; }
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      background: #0E0D0B; color: #C9A961; z-index: 10;
+      font-family: "Amiri", "Noto Naskh Arabic", "Times New Roman", serif;
+      transition: opacity .4s ease;
+    }
+    #loading .mark { width: 120px; height: 120px; }
+    #loading .name { font-size: 46px; font-weight: 700; line-height: 1.2; }
+    #loading .sub { font-family: system-ui, sans-serif; font-size: 14px; color: #A39A88; }
+    #loading .bar { width: 96px; height: 2px; background: #2A2620; overflow: hidden; border-radius: 2px; }
+    #loading .bar i { display: block; width: 40%; height: 100%; background: #C9A961; animation: slide 1.2s ease-in-out infinite; }
+    @keyframes slide { from { transform: translateX(160%); } to { transform: translateX(-260%); } }
+    @media (prefers-reduced-motion: reduce) { #loading .bar i { animation: none; width: 100%; } }
+    #loading.done { opacity: 0; pointer-events: none; }
+    /* إمكانية الوصول: Flutter يحدد مواضع عناصر قارئ الشاشة بإحداثيات مطلقة من اليسار.
+       وراثة dir="rtl" من الصفحة كانت تزيح كل عنصر إلى اليسار بمقدار عرضه، فيخطئ قارئ الشاشة
+       واللمس الاستكشافي موضع الأزرار. النص العربي نفسه يُرسم على اللوحة ولا يتأثر بهذا. */
+    flt-semantics-host { direction: ltr; }
+  </style>
+</head>
+<body>
+  <div id="loading" role="status" aria-label="جارٍ التحميل">
+    <svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="22" y1="16" x2="78" y2="82"><stop offset="0" stop-color="#E6CF95"/><stop offset="0.55" stop-color="#C29E55"/><stop offset="1" stop-color="#8E6B2E"/></linearGradient></defs><path d="M31 78 V47 C31 33 41 25 50 18 C59 25 69 33 69 47 V78" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/><path d="M36.5 78 V49 C36.5 38 43.5 31.5 50 26.5 C56.5 31.5 63.5 38 63.5 49 V78" fill="none" stroke="url(#g)" stroke-width="0.8" opacity="0.65"/><path d="M24 78 H76" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/><g transform="translate(50 55)"><rect x="-7.5" y="-7.5" width="15" height="15" fill="url(#g)"/><rect x="-7.5" y="-7.5" width="15" height="15" fill="url(#g)" transform="rotate(45)"/><circle r="3" fill="#0F0E0C"/></g></svg>
+    <div class="name">أذكاري</div>
+    <div class="sub">الصباح والمساء</div>
+    <div class="bar"><i></i></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (!el) return;
+      el.classList.add('done');
+      setTimeout(function () { el.remove(); }, 450);
+    });
+  </script>
+  <script>
+    // العمل دون إنترنت: يحفظ ملفات التطبيق على الجهاز بعد أول تحميل. لا تتبّع ولا اتصال بأي جهة خارجية.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+      });
+    }
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

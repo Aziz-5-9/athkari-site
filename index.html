@@ -28,8 +28,9 @@
   .card h2 { font-family: "Amiri", serif; color: var(--gold); font-weight: 400; font-size: 1.6rem; margin: 0 0 6px; }
   .card p { margin: 0 0 8px; }
   .en { direction: ltr; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); font-size: .92rem; margin-top: 16px !important; line-height: 1.6; }
-  nav { margin-top: 26px; }
+  nav { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   nav a { display: inline-block; color: var(--night); background: var(--gold); text-decoration: none; padding: 10px 22px; border-radius: 999px; font-weight: 600; }
+  nav a.open { font-size: 1.05rem; padding: 12px 28px; }
   nav a:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
   footer { text-align: center; color: var(--muted); font-size: .8rem; letter-spacing: 3px; padding: 0 20px 30px; }
   footer b { color: var(--gold); font-weight: 600; }
@@ -47,17 +48,20 @@
     <p>إعداداتك وتقدّمك ومفضلتك محفوظة في متصفحك ولم تُحذف.</p>
     <p class="en">The web version of Athkari is being updated and will be back soon. Your settings, progress and favourites stay saved in your browser.</p>
   </section>
-  <nav><a href="privacy.html">سياسة الخصوصية · Privacy Policy</a></nav>
+  <nav><a class="open" href="app/">افتح التطبيق · Open the app</a><a href="privacy.html">سياسة الخصوصية · Privacy Policy</a></nav>
 </main>
 <footer><b>AZN</b> STUDIO</footer>
 <script>
   // كانت نسخة الويب السابقة تثبّت Service Worker يخزّن التطبيق القديم في المتصفح.
   // نلغي تسجيله ونمسح ذاكرته المؤقتة فقط، دون لمس localStorage حيث تُحفظ بيانات المستخدم.
+  // نسخة الويب الجديدة في /app/ لها عامل خدمة وذاكرة خاصة بها (athkari-*) للعمل دون إنترنت، فلا نلمسهما.
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      rs.forEach(function (r) { if (r.scope.indexOf('/athkari-site/app/') === -1) r.unregister(); });
+    }).catch(function () {});
   }
   if (window.caches) {
-    caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+    caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('athkari-') !== 0) caches.delete(k); }); }).catch(function () {});
   }
 </script>
 </body>

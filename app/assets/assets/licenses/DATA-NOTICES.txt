@@ -1,0 +1,57 @@
+بيانات الأذكار في «أذكاري» (assets/data/azkar.json) — الإصدار 1.6.0
+=================================================================
+
+1) نصوص الأذكار والأدعية
+   مأخوذة من رواياتها في كتب السنة النبوية (صحيح البخاري، وصحيح مسلم، والسنن الأربع، وموطأ مالك،
+   وغيرها مما يُذكر مع كل ذكر)، وهي نصوص تراثية قديمة. يُذكر مع كل ذكر مصدره ورقمه ودرجته ومن حكم عليه.
+   تبويب الأقسام وعناوينها وترتيبها، وصياغة التخريج والتنبيهات، من عمل التطبيق.
+   استُعين في البحث والمطابقة بمجموعة hadith-api (fawazahmed0، منشورة بإهداء Unlicense)
+   وبالموسوعة الحديثية في موقع الدرر السنية للتحقق من الكتب غير الموجودة فيها؛ ولا يتضمن التطبيق
+   أيًّا من هاتين المجموعتين، وإنما ينقل نص الذكر نفسه من الرواية.
+
+2) نص القرآن الكريم
+   Tanzil Quran Text (Simple), Version 1.1 — Copyright (C) 2007-2021 Tanzil Project — https://tanzil.net
+   يُنقل النص حرفيًا دون تغيير.
+
+3) الأدعية العامة وعبارات التهنئة في «أذكار المناسبات»
+   من صياغة التطبيق، وهي مُعلَّمة داخله بأنها ليست أذكارًا مأثورة.
+
+4) المراجعة
+   الدرجات المذكورة منقولة عن أهل الحديث كما هي، والمطابقة آلية ويدوية، ولم تُعتمد بعدُ من مراجع شرعي.
+
+----------------------------------------------------------------
+Tanzil terms of use (verbatim):
+
+
+=====================================================================
+
+Name: Simple
+Translator: Simple
+Language: Arabic
+ID: quran-simple
+Last Update: February 12, 2021
+Source: Tanzil.info
+
+
+Tanzil Quran Text, Version 1.1 (released February 12, 2021). Source: Tanzil Project, https://tanzil.net
+
+TERMS OF USE (from Tanzil):
+- Permission is granted to copy and distribute verbatim copies
+  of this text, but CHANGING IT IS NOT ALLOWED.
+- This Quran text can be used in any website or application,
+  provided that its source (Tanzil Project) is clearly indicated,
+  and a link is made to tanzil.net to enable users to keep
+  track of changes.
+- This copyright notice shall be included in all verbatim copies
+  of the text, and shall be reproduced appropriately in all files
+  derived from or containing substantial portion of this text.
+Please check updates at: http://tanzil.net/updates/
+
+
+----------------------------------------------------------------
+بيانات أخرى
+- جدول تقويم أم القرى (lib/features/clock/umm_al_qura_data.dart): مستخرج من مكتبة hijridate
+  (رخصة MIT، © Mohammed Alshehri)، ونص الرخصة مرفق في صفحة التراخيص.
+- المدن وإحداثياتها (assets/data/places.json): من GeoNames (رخصة CC BY 4.0، https://www.geonames.org)
+  عبر حزمة geonamescache (رخصة MIT، © Ramiro Gómez)، ونص رخصتها مرفق.
+- النموذج المغناطيسي العالمي WMM2025: من NOAA وBGS، وهو ملك عام.
