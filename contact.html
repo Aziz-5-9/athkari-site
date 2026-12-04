@@ -24,6 +24,7 @@
   section.card h3 { margin: 0 0 4px; font-size: 1.05rem; color: var(--ink); font-weight: 600; }
   section.card p { margin: 0; color: var(--muted); }
   .meta { color: var(--muted); font-size: .9rem; }
+  .mail { font-size: 1.05rem; font-weight: 600; margin: 6px 0; }
   .btn { display: inline-block; background: #0E0D0B; color: var(--gold) !important; text-decoration: none; padding: 10px 22px; border-radius: 999px; font-weight: 600; margin-top: 10px; }
   main a { color: var(--gold-deep); text-underline-offset: 3px; }
   hr { border: 0; height: 1px; background: var(--line); margin: 40px 0; }
@@ -45,8 +46,10 @@
 
   <section class="card">
     <h3>ملاحظة على ذكر أو مصدره، أو خطأ في التطبيق، أو اقتراح</h3>
-    <p>اكتب ملاحظتك في نموذج قصير على GitHub. يلزم حساب GitHub مجاني، والملاحظة تظهر علنًا، فلا تكتب فيها اسمك الكامل أو بريدك أو أي معلومة شخصية.</p>
-    <a class="btn" href="https://github.com/Aziz-5-9/athkari-site/issues/new?template=feedback.yml">إرسال ملاحظة</a>
+    <p>راسلنا على البريد المخصص للتطبيق، ويُفضَّل ذكر مكان الذكر في التطبيق (مثل: أذكار الصباح — الذكر الخامس) ونسخة التطبيق (أندرويد أو الويب).</p>
+    <p class="mail" dir="ltr"><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+    <a class="btn" href="mailto:{{CONTACT_EMAIL}}?subject=%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%D9%8A">إرسال رسالة</a>
+    <p class="meta">لا نستخدم بريدك إلا للرد على رسالتك.</p>
   </section>
 
   <section class="card">
@@ -58,7 +61,7 @@
 
   <div class="en">
     <h2>Contact — Athkari</h2>
-    <p>For a note on a remembrance or its source, a bug, or a suggestion, use the short form on GitHub (a free GitHub account is needed; notes are public, so please do not include personal details): <a href="https://github.com/Aziz-5-9/athkari-site/issues/new?template=feedback.yml">send feedback</a>. The app collects no data — see the <a href="privacy.html">privacy policy</a>.</p>
+    <p>For a note on a remembrance or its source, a bug, or a suggestion, email <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>. We use your address only to reply. The app collects no data — see the <a href="privacy.html">privacy policy</a>.</p>
   </div>
 </main>
 <footer><b>AZNI STUDIO</b></footer>
