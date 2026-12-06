@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>انضم لاختبار أذكاري | Join the Athkari test</title>
+<meta name="description" content="خطوات الانضمام لاختبار تطبيق أذكاري على Google Play وتحميله.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08231A">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  @font-face { font-family: "Amiri"; src: url("assets/assets/fonts/Amiri-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Plex"; src: url("assets/assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Plex"; font-weight: 600; src: url("assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype"); font-display: swap; }
+  :root {
+    --gold: #D4B26A; --gold-hi: #F0DDA6; --gold-lo: #9C7A3C;
+    --ink: #E9DFC6; --muted: #B5AC93;
+    --velvet: #08231A; --velvet-2: #0D3326; --velvet-3: #124333;
+    --line: rgba(212,178,106,.28); --card: rgba(6,28,20,.72);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: #061D15; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: "Plex", system-ui, sans-serif; line-height: 1.8;
+    background:
+      radial-gradient(120% 70% at 50% -10%, rgba(212,178,106,.16), transparent 60%),
+      radial-gradient(90% 60% at 100% 100%, rgba(18,67,51,.9), transparent 70%),
+      radial-gradient(80% 60% at 0% 80%, rgba(13,51,38,.9), transparent 70%),
+      linear-gradient(160deg, var(--velvet-2), var(--velvet) 55%, #051A13);
+  }
+  /* لمعة المخمل الخفيفة */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .5;
+    background-image: repeating-linear-gradient(115deg, rgba(255,255,255,.012) 0 2px, transparent 2px 5px);
+  }
+  .wrap { position: relative; max-width: 560px; margin: 0 auto; padding: 20px 18px 36px; padding-top: max(20px, env(safe-area-inset-top)); }
+  .top { display: flex; justify-content: flex-end; }
+  .lang {
+    font: inherit; font-size: .9rem; color: var(--gold-hi); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; cursor: pointer; min-height: 40px;
+  }
+  header { text-align: center; margin: 6px 0 18px; }
+  .mark { width: 84px; height: 84px; filter: drop-shadow(0 6px 18px rgba(212,178,106,.25)); }
+  h1 { font-family: "Amiri", serif; font-weight: 400; font-size: 2.5rem; line-height: 1.25; margin: 6px 0 0;
+       background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px 0 0; }
+  .rule i { width: 70px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .rule b { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 18px;
+          margin: 14px 0; box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(240,221,166,.06); backdrop-filter: blur(2px); }
+  .card h2 { font-family: "Amiri", serif; font-weight: 400; color: var(--gold); font-size: 1.45rem; margin: 0 0 6px; }
+  .card p { margin: 0 0 8px; }
+  .note { border-color: rgba(240,221,166,.55); background: linear-gradient(180deg, rgba(212,178,106,.14), rgba(6,28,20,.75)); }
+  .note strong { color: var(--gold-hi); }
+  .warn { border-color: #C98F4A; background: rgba(80,40,10,.55); display: none; }
+  .warn.show { display: block; }
+
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps li { position: relative; padding: 16px 16px 16px 16px; padding-inline-start: 62px; margin: 12px 0;
+                background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+  ol.steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 14px; top: 16px;
+                width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 600;
+                color: var(--velvet); background: linear-gradient(180deg, var(--gold-hi), var(--gold)); }
+  ol.steps h3 { margin: 0 0 4px; font-size: 1.1rem; color: var(--gold-hi); font-weight: 600; }
+  ol.steps p { margin: 0 0 10px; color: var(--ink); }
+  .hint { color: var(--muted); font-size: .9rem; }
+
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px;
+         padding: 12px 18px; border-radius: 16px; text-decoration: none; font: inherit; font-weight: 600; font-size: 1.05rem;
+         color: #102A20; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, #B8924B);
+         border: 0; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.4); }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { color: var(--gold-hi); background: transparent; border: 1px solid var(--gold); box-shadow: none; }
+  .btn:focus-visible, .lang:focus-visible, summary:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+  .row { display: grid; gap: 10px; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin: 10px 0; }
+  summary { cursor: pointer; padding: 14px 16px; font-weight: 600; color: var(--gold-hi); list-style: none; min-height: 52px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: inline-end; color: var(--gold); font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details div { padding: 0 16px 14px; }
+  details ul { margin: 0; padding-inline-start: 20px; }
+  details li { margin: 4px 0; }
+  code { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, monospace; font-size: .85em; color: var(--gold-hi); word-break: break-all; }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; letter-spacing: 3px; margin-top: 22px; }
+  footer b { color: var(--gold); }
+  footer a { color: var(--muted); letter-spacing: 0; }
+  .toast { position: fixed; inset-inline: 0; bottom: 22px; margin: auto; width: max-content; max-width: 90%;
+           background: var(--gold); color: var(--velvet); padding: 10px 18px; border-radius: 999px; font-weight: 600;
+           opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+  /* اللغة: يظهر نص اللغة المختارة فقط */
+  [data-l="en"] { display: none; }
+  html[lang="en"] [data-l="ar"] { display: none; }
+  html[lang="en"] [data-l="en"] { display: revert; }
+  html[lang="en"] body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="lang" id="lang" type="button">English</button></div>
+
+  <header>
+    <svg class="mark" role="img" aria-label="Athkari" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="22" y1="16" x2="78" y2="82"><stop offset="0" stop-color="#F0DDA6"/><stop offset="0.55" stop-color="#D4B26A"/><stop offset="1" stop-color="#9C7A3C"/></linearGradient></defs><path d="M31 78 V47 C31 33 41 25 50 18 C59 25 69 33 69 47 V78" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/><path d="M36.5 78 V49 C36.5 38 43.5 31.5 50 26.5 C56.5 31.5 63.5 38 63.5 49 V78" fill="none" stroke="url(#g)" stroke-width="0.8" opacity="0.65"/><path d="M24 78 H76" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/><g transform="translate(50 55)"><rect x="-7.5" y="-7.5" width="15" height="15" fill="url(#g)"/><rect x="-7.5" y="-7.5" width="15" height="15" fill="url(#g)" transform="rotate(45)"/><circle r="3" fill="#08231A"/></g></svg>
+    <h1><span data-l="ar">انضم لاختبار أذكاري</span><span data-l="en">Join the Athkari test</span></h1>
+    <p class="sub"><span data-l="ar">أربع خطوات على جوال أندرويد · مجاني وبلا إعلانات</span><span data-l="en">Four steps on an Android phone · free, no ads</span></p>
+    <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+  </header>
+
+  <!-- يظهر فقط عند فتح الصفحة داخل واتساب أو تيليجرام وأمثالهما -->
+  <section class="card warn" id="inapp" role="alert">
+    <h2><span data-l="ar">افتح الصفحة في Chrome أولًا</span><span data-l="en">Open this page in Chrome first</span></h2>
+    <p><span data-l="ar">أنت تفتح الصفحة داخل تطبيق محادثة، وقد لا يكون مسجّلًا بحساب Google نفسه. هذا هو أكثر سبب لظهور «لم يتم العثور على العنصر».</span><span data-l="en">You opened this page inside a chat app, which may not be signed in to the same Google account. This is the most common cause of “Item not found”.</span></p>
+    <div class="row">
+      <a class="btn" id="openChrome" href="#"><span data-l="ar">افتح في Chrome</span><span data-l="en">Open in Chrome</span></a>
+      <button class="btn ghost" type="button" data-copy><span data-l="ar">نسخ رابط الصفحة</span><span data-l="en">Copy page link</span></button>
+    </div>
+  </section>
+
+  <!-- لأصحاب الآيفون -->
+  <section class="card" id="ios" hidden>
+    <h2><span data-l="ar">تستخدم آيفون؟</span><span data-l="en">On an iPhone?</span></h2>
+    <p><span data-l="ar">الاختبار على Google Play لأجهزة أندرويد فقط. استخدم نسخة الويب من Safari، ويمكنك إضافتها للشاشة الرئيسية.</span><span data-l="en">The Google Play test is for Android only. Use the web version in Safari — you can add it to your home screen.</span></p>
+    <a class="btn" href="app/"><span data-l="ar">افتح نسخة الويب</span><span data-l="en">Open the web version</span></a>
+  </section>
+
+  <section class="card note">
+    <p><span data-l="ar"><strong>مهم جدًا:</strong> استخدم <strong>حساب Google نفسه</strong> في كل الخطوات، وهو الحساب المسجّل في متجر Google Play على جوالك. لمعرفته: افتح متجر Play واضغط صورتك أعلى الشاشة.</span><span data-l="en"><strong>Important:</strong> use <strong>the same Google account</strong> in every step — the one signed in to the Play Store on your phone. To check it, open the Play Store and tap your profile picture at the top.</span></p>
+  </section>
+
+  <ol class="steps">
+    <li>
+      <h3><span data-l="ar">انضم لمجموعة المختبرين</span><span data-l="en">Join the testers group</span></h3>
+      <p><span data-l="ar">اضغط «انضمام إلى المجموعة» بحساب متجر Play نفسه.</span><span data-l="en">Tap “Join group” with your Play Store account.</span></p>
+      <a class="btn" href="https://groups.google.com/g/athkari-app-testers" target="_blank" rel="noopener"><span data-l="ar">فتح المجموعة</span><span data-l="en">Open the group</span></a>
+    </li>
+    <li>
+      <h3><span data-l="ar">فعّل الاختبار</span><span data-l="en">Become a tester</span></h3>
+      <p><span data-l="ar">اضغط «أن تصبح مختبرًا» حتى تظهر لك «أنت مختبِر».</span><span data-l="en">Tap “Become a tester” until you see “You are a tester”.</span></p>
+      <a class="btn" href="https://play.google.com/apps/testing/com.aznstudio.athkari" target="_blank" rel="noopener"><span data-l="ar">تفعيل الاختبار</span><span data-l="en">Become a tester</span></a>
+    </li>
+    <li>
+      <h3><span data-l="ar">ثبّت التطبيق</span><span data-l="en">Install the app</span></h3>
+      <p><span data-l="ar">بعد التفعيل فقط. إن ظهرت رسالة خطأ فانتظر حتى ساعة ثم حاول مجددًا.</span><span data-l="en">Only after step 2. If you see an error, wait up to an hour and try again.</span></p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.aznstudio.athkari" target="_blank" rel="noopener"><span data-l="ar">التثبيت من Google Play</span><span data-l="en">Install from Google Play</span></a>
+    </li>
+    <li>
+      <h3><span data-l="ar">أبقِه 14 يومًا</span><span data-l="en">Keep it for 14 days</span></h3>
+      <p><span data-l="ar">لا تحذف التطبيق ولا تغادر المجموعة، وافتحه لأذكارك يوميًا. ملاحظاتك تُرسل من صفحة التطبيق في المتجر. جزاك الله خيرًا 🤍</span><span data-l="en">Don’t uninstall the app or leave the group, and open it for your daily adhkar. Send feedback from the app’s Play Store page. The interface is in Arabic. Thank you 🤍</span></p>
+    </li>
+  </ol>
+
+  <h2 class="card" style="font-family:Amiri,serif;font-weight:400;color:var(--gold);font-size:1.45rem;margin:20px 0 6px;border:0;background:none;box-shadow:none;padding:0 4px"><span data-l="ar">حل مشاكل التحميل</span><span data-l="en">Troubleshooting</span></h2>
+
+  <details>
+    <summary><span data-l="ar">«لم يتم العثور على العنصر» أو «<bdi dir="ltr">App not available</bdi>»</span><span data-l="en">“Item not found” or “App not available”</span></summary>
+    <div><ul>
+      <li><span data-l="ar">تأكد أن حساب متجر Play هو نفسه الذي انضممت به للمجموعة وفعّلت به الاختبار. إن كان في جوالك أكثر من حساب، بدّل الحساب في المتجر.</span><span data-l="en">Make sure your Play Store account is the one you used to join the group and become a tester. If you have several accounts, switch accounts in the Play Store.</span></li>
+      <li><span data-l="ar">افتح الروابط في Chrome، لا داخل واتساب أو تيليجرام.</span><span data-l="en">Open the links in Chrome, not inside WhatsApp or Telegram.</span></li>
+      <li><span data-l="ar">نفّذ الخطوتين 1 و2 قبل التثبيت، ثم انتظر حتى ساعة.</span><span data-l="en">Do steps 1 and 2 before installing, then wait up to an hour.</span></li>
+      <li><span data-l="ar">امسح ذاكرة متجر Play المؤقتة: الإعدادات ← التطبيقات ← متجر Google Play ← التخزين ← مسح ذاكرة التخزين المؤقت.</span><span data-l="en">Clear the Play Store cache: Settings → Apps → Google Play Store → Storage → Clear cache.</span></li>
+    </ul></div>
+  </details>
+  <details>
+    <summary><span data-l="ar">لا يظهر زر «أن تصبح مختبرًا»</span><span data-l="en">No “Become a tester” button</span></summary>
+    <div><ul>
+      <li><span data-l="ar">لم تكتمل عضويتك في المجموعة بعد: ارجع للخطوة 1 وتأكد أنك ضغطت «انضمام» وأنك عضو.</span><span data-l="en">Your group membership isn’t complete yet: go back to step 1 and make sure you are a member.</span></li>
+      <li><span data-l="ar">تأكد من الحساب في أعلى الصفحة، وبدّله إن لزم.</span><span data-l="en">Check the account shown at the top of the page and switch if needed.</span></li>
+    </ul></div>
+  </details>
+  <details>
+    <summary><span data-l="ar">«جهازك غير متوافق مع هذا الإصدار»</span><span data-l="en">“Your device isn’t compatible”</span></summary>
+    <div><p><span data-l="ar">يحتاج التطبيق أندرويد 7 أو أحدث. يمكنك استخدام نسخة الويب بدلًا منه.</span><span data-l="en">The app needs Android 7 or newer. You can use the web version instead.</span></p>
+      <a class="btn ghost" href="app/"><span data-l="ar">نسخة الويب</span><span data-l="en">Web version</span></a></div>
+  </details>
+  <details>
+    <summary><span data-l="ar">«غير متاح في بلدك»</span><span data-l="en">“Not available in your country”</span></summary>
+    <div><p><span data-l="ar">الاختبار متاح في كل الدول المدعومة. العبرة ببلد حساب Google Play لا بمكانك. إن استمرت الرسالة فراسل المطوّر من صفحة التطبيق في المتجر.</span><span data-l="en">The test is open in all supported countries. What counts is your Google Play account’s country. If it persists, contact the developer from the app’s Play Store page.</span></p></div>
+  </details>
+  <details>
+    <summary><span data-l="ar">تستخدم آيفون أو كمبيوتر؟</span><span data-l="en">Using an iPhone or a computer?</span></summary>
+    <div><p><span data-l="ar">الاختبار لأندرويد فقط، ونسخة الويب تعمل على أي جهاز.</span><span data-l="en">The test is Android-only; the web version works on any device.</span></p>
+      <a class="btn ghost" href="app/"><span data-l="ar">افتح نسخة الويب</span><span data-l="en">Open the web version</span></a></div>
+  </details>
+
+  <footer>
+    <div><b>AZNI</b> STUDIO</div>
+    <div style="margin-top:8px"><a href="./"><span data-l="ar">الصفحة الرئيسية</span><span data-l="en">Home</span></a> · <a href="privacy.html"><span data-l="ar">الخصوصية</span><span data-l="en">Privacy</span></a></div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  // لا تتبّع ولا طلبات خارجية: كل شيء يعمل في المتصفح.
+  (function () {
+    var html = document.documentElement, ua = navigator.userAgent || '';
+    var page = location.origin + location.pathname;
+    function setLang(l) {
+      html.lang = l; html.dir = l === 'en' ? 'ltr' : 'rtl';
+      document.getElementById('lang').textContent = l === 'en' ? 'العربية' : 'English';
+      try { history.replaceState(null, '', l === 'en' ? '?lang=en' : location.pathname); } catch (e) {}
+    }
+    var q = new URLSearchParams(location.search).get('lang');
+    setLang(q === 'en' ? 'en' : 'ar');
+    document.getElementById('lang').onclick = function () { setLang(html.lang === 'en' ? 'ar' : 'en'); };
+
+    // متصفحات التطبيقات الداخلية (واتساب، تيليجرام، فيسبوك، إنستغرام، سناب، لاين، تيك توك...)
+    var inApp = /WhatsApp|Telegram|FBAN|FBAV|FB_IAB|Instagram|Snapchat|Line\/|TikTok|musical_ly|Twitter|; wv\)/i.test(ua);
+    var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+    if (inApp && !ios) document.getElementById('inapp').classList.add('show');
+    if (android) {
+      document.getElementById('openChrome').href =
+        'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    } else {
+      document.getElementById('openChrome').style.display = 'none';
+    }
+    if (ios) document.getElementById('ios').hidden = false;
+
+    function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('show'); setTimeout(function () { e.classList.remove('show'); }, 1800); }
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.onclick = function () {
+        var done = function () { toast(html.lang === 'en' ? 'Link copied' : 'تم نسخ الرابط'); };
+        if (navigator.clipboard) navigator.clipboard.writeText(page).then(done, function () { prompt('', page); });
+        else prompt('', page);
+      };
+    });
+  })();
+</script>
+</body>
+</html>
