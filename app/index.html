@@ -57,12 +57,35 @@
     });
   </script>
   <script>
-    // العمل دون إنترنت: يحفظ ملفات التطبيق على الجهاز بعد أول تحميل. لا تتبّع ولا اتصال بأي جهة خارجية.
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    // العمل دون إنترنت + التحديث التلقائي: يُحفظ التطبيق على الجهاز، ويُفحص التحديث عند كل فتح
+    // وعند العودة للتطبيق. إذا جاهزت نسخة جديدة يُعاد التحميل مرة واحدة تلقائيًا.
+    // بيانات المستخدم في localStorage ولا تتأثر. لا تتبّع ولا اتصال بأي جهة خارجية.
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var hadController = !!navigator.serviceWorker.controller;
+      var loadedAt = Date.now();
+      var pending = false, reloading = false;
+      function reload() { if (reloading) return; reloading = true; window.location.reload(); }
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController) return;           // أول تثبيت: النسخة المعروضة هي الأحدث أصلًا
+        // خلال الثواني الأولى من الفتح: إعادة تحميل فورية. بعدها: عند العودة للتطبيق.
+        if (Date.now() - loadedAt < 20000 || document.visibilityState === 'hidden') reload();
+        else pending = true;
       });
-    }
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' })
+          .then(function (reg) {
+            reg.update().catch(function () {});
+            if (reg.waiting) reg.waiting.postMessage('SKIP_WAITING');
+            document.addEventListener('visibilitychange', function () {
+              if (document.visibilityState !== 'visible') return;
+              if (pending) { reload(); return; }
+              reg.update().catch(function () {});
+            });
+          })
+          .catch(function () {});
+      });
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
